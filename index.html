@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SVR Law Chambers — Trusted Legal Counsel in Hyderabad</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0a1628;
+      --gold:   #a9b4c2;
+      --cream:  #f8f7f4;
+      --text:   #1a1a2e;
+      --white:  #ffffff;
+      --radius: 4px;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--navy);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ─────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 48px;
+      height: 72px;
+      background: rgba(10, 22, 40, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(200,169,81,0.12);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      color: var(--gold);
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a {
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -4px; left: 0;
+      width: 0; height: 1px;
+      background: var(--gold);
+      transition: width 0.25s ease;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+    .nav-links a:hover::after { width: 100%; }
+
+    .nav-cta {
+      padding: 9px 22px;
+      border: 1px solid var(--gold);
+      color: var(--white) !important;
+      font-weight: 500 !important;
+      transition: background 0.2s, color 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--navy) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+      transition: all 0.3s;
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0; right: -100%;
+      width: min(320px, 85vw);
+      height: 100vh;
+      background: var(--navy);
+      border-left: 1px solid rgba(200,169,81,0.2);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      padding: 80px 40px 40px;
+      gap: 32px;
+      transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .nav-drawer.open { right: 0; }
+
+    .nav-drawer a {
+      font-family: var(--font-body);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 16px;
+      transition: color 0.2s;
+    }
+
+    .nav-drawer a:hover { color: var(--gold); }
+
+    .drawer-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.6rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+    /* ── HERO ────────────────────────────────────────── */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      background: var(--navy);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hero-image-wrap {
+      width: 100%;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100vh;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .hero-ctas {
+      position: absolute;
+      bottom: 60px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+      justify-content: center;
+      opacity: 0;
+      z-index: 2;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-decoration: none;
+      border-radius: var(--radius);
+      transition: all 0.25s ease;
+      cursor: pointer;
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255,255,255,0.35);
+      color: var(--white);
+      background: transparent;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--gold);
+      color: var(--gold);
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: var(--navy);
+      border: 1px solid var(--gold);
+      font-weight: 600;
+    }
+
+    .btn-gold:hover {
+      background: transparent;
+      color: var(--gold);
+    }
+
+    .scroll-indicator {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.5;
+    }
+
+    .scroll-indicator span {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--gold), transparent);
+      animation: scrollPulse 2s ease infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.4; transform: scaleY(0.8); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    /* ── ABOUT ───────────────────────────────────────── */
+    #about {
+      background: var(--cream);
+      padding: 80px 6vw;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .section-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── GREEK KEY PATTERN ───────────────────────────── */
+    .section-pattern {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    #about, #team { position: relative; }
+
+    .section-label {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 6vw, 6rem);
+      font-weight: 700;
+      line-height: 1;
+      margin-bottom: 60px;
+    }
+
+    .section-title.dark { color: var(--text); }
+    .section-title.light { color: var(--white); }
+
+    #practice .section-label,
+    #practice .section-title,
+    #team .section-label,
+    #team .section-title { text-align: center; }
+
+    .about-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .about-text {
+      max-width: 820px;
+      margin-bottom: 56px;
+    }
+
+    .about-text p {
+      font-size: 1.2rem;
+      line-height: 1.85;
+      color: #3a3a5c;
+      margin-bottom: 16px;
+    }
+
+    .about-note {
+      font-size: 0.82rem !important;
+      color: #8888aa !important;
+      font-style: italic;
+      margin-top: 8px !important;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3px;
+      width: 100%;
+      max-width: 1000px;
+    }
+
+    .stat-box {
+      padding: 48px 32px;
+      background: var(--white);
+      border-top: 3px solid var(--gold);
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: var(--font-display);
+      font-size: 6rem;
+      font-weight: 700;
+      color: var(--gold);
+      line-height: 1;
+      display: block;
+    }
+
+    .stat-label {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #8888aa;
+      margin-top: 10px;
+      display: block;
+    }
+
+    /* ── PRACTICE AREAS ──────────────────────────────── */
+    #practice {
+      background: var(--navy);
+      padding: 80px 6vw;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      grid-auto-rows: 1fr;
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    /* Centre the lone 7th card in its row */
+    .practice-card:last-child:nth-child(3n + 1) {
+      grid-column: 2 / 3;
+    }
+
+    .practice-card {
+      background: rgba(255,255,255,0.04);
+      border-left: 4px solid var(--gold);
+      border-radius: var(--radius);
+      padding: 52px 44px;
+      transition: transform 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .practice-card:hover {
+      transform: translateY(-6px);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 12px 40px rgba(169,180,194,0.15);
+    }
+
+    .practice-card h3 {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 600;
+      color: var(--white);
+      line-height: 1.3;
+    }
+
+    /* ── TEAM ────────────────────────────────────────── */
+    #team {
+      background: var(--cream);
+      padding: 80px 6vw;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .team-row {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: nowrap;
+    }
+
+    .lawyer-card {
+      position: relative;
+      width: clamp(200px, 26vw, 380px);
+      height: clamp(280px, 34vw, 500px);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: pointer;
+      background: #c0c4cc;
+    }
+
+    .lawyer-card-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .lawyer-card-img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(160deg, #c8cdd6, #9aa0ae);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.4s ease;
+    }
+
+    .lawyer-card:hover .lawyer-card-img,
+    .lawyer-card:hover .lawyer-card-img-placeholder {
+      transform: scale(1.04);
+    }
+
+    .lawyer-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10,22,40,0.95) 0%, rgba(10,22,40,0.3) 60%, transparent 100%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 28px 24px;
+    }
+
+    .lawyer-card:hover .lawyer-overlay { opacity: 1; }
+
+    .lawyer-name {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+
+    .lawyer-designation {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 8px;
+    }
+
+    .lawyer-spec {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+    }
+
+    /* ── CONTACT ─────────────────────────────────────── */
+    #contact {
+      background: var(--navy);
+      padding: 80px 6vw;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      margin-top: 40px;
+    }
+
+    .contact-form-group {
+      margin-bottom: 32px;
+      position: relative;
+    }
+
+    .contact-form-group label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 10px;
+    }
+
+    .contact-form-group input,
+    .contact-form-group textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      border-bottom: 1px solid rgba(255,255,255,0.25);
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      padding: 8px 0;
+      outline: none;
+      transition: border-color 0.2s;
+      resize: none;
+    }
+
+    .contact-form-group input:focus,
+    .contact-form-group textarea:focus {
+      border-bottom-color: var(--gold);
+    }
+
+    .contact-form-group textarea { min-height: 90px; }
+
+    .btn-submit {
+      width: 100%;
+      padding: 18px;
+      background: var(--gold);
+      color: var(--navy);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .btn-submit:hover { opacity: 0.88; }
+
+    .contact-details { color: rgba(255,255,255,0.75); }
+
+    .contact-detail-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      margin-bottom: 28px;
+    }
+
+    .detail-icon {
+      flex-shrink: 0;
+      width: 20px;
+      margin-top: 2px;
+      color: var(--gold);
+    }
+
+    .detail-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 4px;
+    }
+
+    .detail-value {
+      font-family: var(--font-body);
+      font-size: 0.92rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.5;
+    }
+
+    .map-placeholder {
+      margin-top: 32px;
+      width: 100%;
+      height: 220px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(200,169,81,0.2);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.25);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .map-placeholder iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      border-radius: var(--radius);
+    }
+
+    /* ── FOOTER ──────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding: 60px 48px 40px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr;
+      gap: 60px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      margin-bottom: 32px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .footer-tagline {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+    }
+
+    .footer-col h4 {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+    .footer-col ul li a {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul li a:hover { color: var(--white); }
+
+    .footer-col p {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.5);
+      line-height: 1.7;
+    }
+
+    .footer-copy {
+      max-width: 1200px;
+      margin: 0 auto;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+      text-align: center;
+    }
+
+    /* ── PRELOADER ───────────────────────────────────── */
+    #preloader {
+      position: fixed;
+      inset: 0;
+      background: var(--navy);
+      z-index: 9000;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      transition: opacity 0.6s ease, visibility 0.6s ease;
+    }
+
+    #preloader.hidden { opacity: 0; visibility: hidden; }
+
+    .preloader-logo {
+      font-family: var(--font-display);
+      font-size: 3.5rem;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: preloaderIn 0.7s ease 0.2s forwards;
+    }
+
+    .preloader-sub {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold);
+      opacity: 0;
+      animation: preloaderIn 0.5s ease 0.6s forwards;
+    }
+
+    .preloader-line {
+      width: 0px;
+      height: 1px;
+      background: var(--gold);
+      animation: preloaderLine 0.8s ease 0.4s forwards;
+    }
+
+    @keyframes preloaderIn {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes preloaderLine {
+      to { width: 120px; }
+    }
+
+    /* ── CURSOR (DOT + RING) ─────────────────────────── */
+    * { cursor: none !important; }
+
+    .cursor-dot {
+      position: fixed;
+      width: 6px;
+      height: 6px;
+      background: #0a1628;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: background 0.2s ease, width 0.15s ease, height 0.15s ease, opacity 0.2s ease;
+      will-change: left, top;
+    }
+
+    .cursor-ring {
+      position: fixed;
+      width: 30px;
+      height: 30px;
+      border: 1.5px solid #0a1628;
+      background: transparent;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: border-color 0.2s ease, width 0.25s ease, height 0.25s ease, opacity 0.2s ease;
+      will-change: left, top;
+    }
+
+    .cursor-dot.on-dark { background: #ffffff; }
+    .cursor-ring.on-dark { border-color: #ffffff; }
+
+    .cursor-dot.hovering { width: 8px; height: 8px; }
+    .cursor-ring.hovering { width: 46px; height: 46px; }
+
+    /* ── BACK TO TOP ─────────────────────────────────── */
+    #back-to-top {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: 48px;
+      height: 48px;
+      background: rgba(10,22,40,0.85);
+      border: 1px solid rgba(169,180,194,0.3);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 900;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.3s, transform 0.3s;
+      backdrop-filter: blur(8px);
+    }
+
+    #back-to-top.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    #back-to-top svg { color: var(--gold); }
+
+    /* ── COOKIE BANNER ───────────────────────────────── */
+    #cookie-banner {
+      position: fixed;
+      bottom: 0; left: 0; right: 0;
+      background: rgba(10,22,40,0.97);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(169,180,194,0.15);
+      padding: 20px 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      z-index: 8000;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+      flex-wrap: wrap;
+    }
+
+    #cookie-banner.show { transform: translateY(0); }
+
+    .cookie-text {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.6;
+      max-width: 700px;
+    }
+
+    .cookie-text a {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+
+    .cookie-actions {
+      display: flex;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .cookie-btn {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 10px 22px;
+      border-radius: var(--radius);
+      border: none;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+
+    .cookie-btn.accept {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    .cookie-btn.decline {
+      background: rgba(255,255,255,0.08);
+      color: rgba(255,255,255,0.6);
+    }
+
+    .cookie-btn:hover { opacity: 0.8; }
+
+    /* ── AFFILIATIONS STRIP ──────────────────────────── */
+    #affiliations {
+      background: var(--white);
+      padding: 48px 6vw;
+      border-top: 1px solid rgba(0,0,0,0.05);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+
+    .affiliations-inner {
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .affiliations-label {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #aaaacc;
+      text-align: center;
+      margin-bottom: 32px;
+    }
+
+    .affiliations-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .affiliation-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      opacity: 0.55;
+      transition: opacity 0.2s;
+    }
+
+    .affiliation-item:hover { opacity: 1; }
+
+    .affiliation-logo {
+      width: 80px;
+      height: 48px;
+      background: #e8e8f0;
+      border-radius: 3px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .affiliation-name {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8888aa;
+      text-align: center;
+    }
+
+    /* ── NAV UNDERLINE ANIMATION ─────────────────────── */
+    /* ── PROGRESS BAR ───────────────────────────────── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--gold);
+      z-index: 2001;
+      transition: width 0.05s linear;
+    }
+
+    /* ── LANG TOGGLE ─────────────────────────────────── */
+    .lang-toggle {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: rgba(255,255,255,0.07);
+      border-radius: 4px;
+      padding: 2px;
+      margin-left: 8px;
+    }
+
+    .lang-btn {
+      background: none;
+      border: none;
+      color: rgba(255,255,255,0.5);
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      padding: 5px 10px;
+      cursor: pointer;
+      border-radius: 3px;
+      transition: all 0.2s;
+    }
+
+    .lang-btn.active {
+      background: var(--gold);
+      color: var(--navy);
+    }
+
+    /* ── WHATSAPP FAB ────────────────────────────────── */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      z-index: 900;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      animation: fabPulse 2s ease infinite;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    }
+
+    @keyframes fabPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 36px rgba(37,211,102,0.65); }
+    }
+
+    /* ── RESPONSIVE ──────────────────────────────────── */
+    @media (max-width: 1024px) {
+      nav { padding: 0 24px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      #about { padding: 60px 24px; }
+      .about-grid { grid-template-columns: 1fr; gap: 48px; }
+      #practice { padding: 60px 24px; }
+      .practice-grid {
+        grid-template-columns: 1fr;
+      }
+      .card-span-full,
+      .card-span-2,
+      .card-span-1 { grid-column: 1 / -1; }
+      #team { padding: 60px 24px; }
+      .team-row { flex-direction: column; overflow-x: visible; }
+      .lawyer-card { flex: none; }
+      #contact { padding: 60px 24px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      footer { padding: 48px 24px 32px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero-content { padding: 120px 24px 80px; }
+    }
+
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: clamp(2.5rem, 10vw, 5rem);
+      }
+      .hero-ctas { flex-direction: column; }
+      .about-grid { grid-template-columns: 1fr; }
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 2px; }
+      .section-title { margin-bottom: 40px; }
+    }
+
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+<div id="progress-bar"></div>
+
+<!-- ── PRELOADER ─────────────────────────────────────────── -->
+<div id="preloader">
+  <div class="preloader-logo">SVR</div>
+  <div class="preloader-line"></div>
+  <div class="preloader-sub">Law Chambers · Hyderabad</div>
+</div>
+
+<!-- ── CURSOR ────────────────────────────────────────────── -->
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ── BACK TO TOP ───────────────────────────────────────── -->
+<button id="back-to-top" aria-label="Back to top" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+  <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M9 14V4M4 9l5-5 5 5"/>
+  </svg>
+</button>
+
+<!-- ── COOKIE BANNER ─────────────────────────────────────── -->
+<div id="cookie-banner">
+  <p class="cookie-text">We use cookies to improve your experience on our site. By continuing to browse, you agree to our use of cookies. <a href="#">Privacy Policy</a></p>
+  <div class="cookie-actions">
+    <button class="cookie-btn decline" id="cookieDecline">Decline</button>
+    <button class="cookie-btn accept" id="cookieAccept">Accept</button>
+  </div>
+</div>
+
+<!-- ── NAV ──────────────────────────────────────────────── -->
+<nav>
+  <a href="#hero" class="nav-logo">SVR Law Chambers</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#practice">Practice Areas</a></li>
+    <li><a href="#team">Team</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="blog.html">Insights</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="#contact" class="nav-cta">Book a Consultation</a></li>
+  </ul>
+  <div class="lang-toggle">
+    <button class="lang-btn active" data-lang="en">EN</button>
+    <button class="lang-btn" data-lang="te">తె</button>
+  </div>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="nav-drawer" id="navDrawer">
+  <button class="drawer-close" id="drawerClose">&#215;</button>
+  <a href="#about" class="drawer-link">About</a>
+  <a href="#practice" class="drawer-link">Practice Areas</a>
+  <a href="#team" class="drawer-link">Team</a>
+  <a href="#contact" class="drawer-link">Contact</a>
+  <a href="#contact" class="drawer-link" style="color:var(--gold)">Book a Consultation</a>
+</div>
+
+<!-- ── HERO ──────────────────────────────────────────────── -->
+<section id="hero">
+  <div class="hero-image-wrap">
+    <img src="hero.png" alt="SVR Law Chambers — Advocacy. Integrity. Results.">
+  </div>
+
+</section>
+
+<!-- ── ABOUT ──────────────────────────────────────────────── -->
+<section id="about">
+  <svg class="section-pattern" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+    <defs>
+      <pattern id="fret-about" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M30,0 V15 H15 V45 H45 V15 H30 M30,45 V60 M0,30 H15 M45,30 H60"
+              fill="none" stroke="#b0a08c" stroke-opacity="0.11" stroke-width="3" stroke-linecap="square"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#fret-about)"/>
+  </svg>
+  <div class="section-inner" style="text-align:center">
+    <p class="section-label">The Firm</p>
+    <h2 class="section-title dark">Who We Are</h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>SVR Law Chambers is a law firm based in Hyderabad, founded on a simple principle — the law exists to protect people. We believe that every individual and every business is entitled to justice, due process, and uncompromising legal representation. Our practice is built on integrity, strategic thinking, and a commitment to delivering practical, effective legal solutions.</p>
+        <p>Our expertise spans civil, criminal, commercial, corporate, constitutional, arbitration, and matrimonial matters. We also offer dedicated marriage counselling and dispute resolution services through our exclusive counselling team, recognising that preserving relationships is often as important as resolving disputes.</p>
+        <p>At SVR Law Chambers, we believe that exceptional advocacy begins with trust. Every client deserves honesty, transparency, and clear guidance throughout the legal process — from the first consultation to the final resolution, we ensure that our clients remain informed, prepared, and confident in every decision they make.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── AFFILIATIONS ───────────────────────────────────────── -->
+<div id="affiliations">
+  <div class="affiliations-inner">
+    <p class="affiliations-label">Registered With &amp; Members Of</p>
+    <div class="affiliations-row">
+      <!-- [PLACEHOLDER: Add logo image inside each .affiliation-logo div] -->
+      <div class="affiliation-item">
+        <div class="affiliation-logo"></div>
+        <span class="affiliation-name">Bar Council of Telangana</span>
+      </div>
+      <div class="affiliation-item">
+        <div class="affiliation-logo"></div>
+        <span class="affiliation-name">High Court of Telangana</span>
+      </div>
+      <div class="affiliation-item">
+        <div class="affiliation-logo"></div>
+        <span class="affiliation-name">Bar Council of India</span>
+      </div>
+      <div class="affiliation-item">
+        <div class="affiliation-logo"></div>
+        <span class="affiliation-name"><!-- [PLACEHOLDER: Affiliation 4] --></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── PRACTICE AREAS ─────────────────────────────────────── -->
+<section id="practice">
+  <div class="section-inner">
+    <p class="section-label" style="color:var(--gold)">Expertise</p>
+    <h2 class="section-title light">Areas of Practice</h2>
+
+    <div class="practice-grid">
+      <div class="practice-card"><h3>Criminal Law</h3></div>
+      <div class="practice-card"><h3>Civil Law</h3></div>
+      <div class="practice-card"><h3>Arbitration &amp; Mediation</h3></div>
+      <div class="practice-card"><h3>Corporate Law</h3></div>
+      <div class="practice-card"><h3>Intellectual Property Law</h3></div>
+      <div class="practice-card"><h3>Real Estate</h3></div>
+      <div class="practice-card"><h3>Matrimony</h3></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── TEAM ───────────────────────────────────────────────── -->
+<section id="team">
+  <svg class="section-pattern" xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" aria-hidden="true">
+    <defs>
+      <pattern id="fret-team" x="0" y="0" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M30,0 V15 H15 V45 H45 V15 H30 M30,45 V60 M0,30 H15 M45,30 H60"
+              fill="none" stroke="#b0a08c" stroke-opacity="0.11" stroke-width="3" stroke-linecap="square"/>
+      </pattern>
+    </defs>
+    <rect width="100%" height="100%" fill="url(#fret-team)"/>
+  </svg>
+  <div class="section-inner">
+    <p class="section-label">The People</p>
+    <h2 class="section-title dark">Our Lawyers</h2>
+
+    <!-- [PLACEHOLDER: 2–4 lawyer profiles — replace lawyer-card-img-placeholder with <img class="lawyer-card-img" src="photo.jpg"> for each] -->
+    <div class="team-row">
+
+      <div class="lawyer-card">
+        <!-- [PLACEHOLDER: Lawyer 1 photo — <img class="lawyer-card-img" src="lawyer1.jpg" alt="Name"> ] -->
+        <div class="lawyer-card-img-placeholder">
+          <svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="18" r="10" fill="rgba(10,22,40,0.3)"/>
+            <path d="M4 44c0-11 8.954-20 20-20s20 9 20 20" stroke="rgba(10,22,40,0.3)" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="lawyer-overlay">
+          <!-- [PLACEHOLDER: Lawyer 1 — Name] -->
+          <div class="lawyer-name">Advocate Name</div>
+          <div class="lawyer-designation">Partner</div>
+        </div>
+      </div>
+
+      <div class="lawyer-card">
+        <!-- [PLACEHOLDER: Lawyer 2 photo ] -->
+        <div class="lawyer-card-img-placeholder">
+          <svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="18" r="10" fill="rgba(10,22,40,0.3)"/>
+            <path d="M4 44c0-11 8.954-20 20-20s20 9 20 20" stroke="rgba(10,22,40,0.3)" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="lawyer-overlay">
+          <!-- [PLACEHOLDER: Lawyer 2 — Name] -->
+          <div class="lawyer-name">Advocate Name</div>
+          <div class="lawyer-designation">Partner</div>
+        </div>
+      </div>
+
+      <div class="lawyer-card">
+        <!-- [PLACEHOLDER: Lawyer 3 photo ] -->
+        <div class="lawyer-card-img-placeholder">
+          <svg width="64" height="64" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="24" cy="18" r="10" fill="rgba(10,22,40,0.3)"/>
+            <path d="M4 44c0-11 8.954-20 20-20s20 9 20 20" stroke="rgba(10,22,40,0.3)" stroke-width="2" fill="none"/>
+          </svg>
+        </div>
+        <div class="lawyer-overlay">
+          <!-- [PLACEHOLDER: Lawyer 3 — Name] -->
+          <div class="lawyer-name">Advocate Name</div>
+          <div class="lawyer-designation">Partner</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACT ────────────────────────────────────────────── -->
+<section id="contact">
+  <div class="section-inner">
+    <p class="section-label" style="color:var(--gold)">Get in Touch</p>
+    <h2 class="section-title light">Schedule a Consultation</h2>
+
+    <div class="contact-grid">
+
+      <!-- Form -->
+      <!-- [PLACEHOLDER: Formspree URL — https://formspree.io/f/XXXXXXX] -->
+      <form action="https://formspree.io/f/XXXXXXX" method="POST">
+        <div class="contact-form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" required autocomplete="name">
+        </div>
+        <div class="contact-form-group">
+          <label for="phone">Phone Number</label>
+          <input type="tel" id="phone" name="phone" required autocomplete="tel">
+        </div>
+        <div class="contact-form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" name="email" required autocomplete="email">
+        </div>
+        <div class="contact-form-group">
+          <label for="matter">Describe Your Matter</label>
+          <textarea id="matter" name="matter" rows="4" required></textarea>
+        </div>
+        <button type="submit" class="btn-submit">Send Enquiry</button>
+      </form>
+
+      <!-- Details + Map -->
+      <div class="contact-details">
+
+        <div class="contact-detail-item">
+          <div class="detail-icon">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+              <path fill-rule="evenodd" d="M5.05 4.05a7 7 0 119.9 9.9L10 18.9l-4.95-4.95a7 7 0 010-9.9zM10 11a2 2 0 100-4 2 2 0 000 4z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div>
+            <div class="detail-label">Address</div>
+            <!-- [PLACEHOLDER: Full office address] -->
+            <div class="detail-value">Office Address,<br>Hyderabad, Telangana — 5000XX</div>
+          </div>
+        </div>
+
+        <div class="contact-detail-item">
+          <div class="detail-icon">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+              <path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="detail-label">Phone</div>
+            <!-- [PLACEHOLDER: Phone number] -->
+            <div class="detail-value">+91 XXXXX XXXXX</div>
+          </div>
+        </div>
+
+        <div class="contact-detail-item">
+          <div class="detail-icon">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+              <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/>
+              <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/>
+            </svg>
+          </div>
+          <div>
+            <div class="detail-label">Email</div>
+            <!-- [PLACEHOLDER: Email address] -->
+            <div class="detail-value">contact@svrlawchambers.in</div>
+          </div>
+        </div>
+
+        <div class="contact-detail-item">
+          <div class="detail-icon">
+            <svg viewBox="0 0 20 20" fill="currentColor" width="20" height="20">
+              <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/>
+            </svg>
+          </div>
+          <div>
+            <div class="detail-label">Office Hours</div>
+            <div class="detail-value">Monday – Saturday<br>10:00 AM – 6:00 PM</div>
+          </div>
+        </div>
+
+        <!-- [PLACEHOLDER: Google Maps embed iframe] -->
+        <div class="map-placeholder">
+          Google Maps Embed
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">SVR Law Chambers</div>
+      <p class="footer-tagline">Principled counsel. Decisive representation.<br>Hyderabad's trusted legal partner.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#practice">Practice Areas</a></li>
+        <li><a href="#team">Our Team</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <!-- [PLACEHOLDER: Phone number] -->
+      <!-- [PLACEHOLDER: Email address] -->
+      <!-- [PLACEHOLDER: Office address snippet] -->
+      <p>+91 XXXXX XXXXX<br>contact@svrlawchambers.in<br>Hyderabad, Telangana</p>
+    </div>
+  </div>
+  <div class="footer-copy">
+    &copy; 2025 SVR Law Chambers. All rights reserved.
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FAB ───────────────────────────────────────── -->
+<!-- [PLACEHOLDER: WhatsApp number without spaces or dashes] -->
+<!-- [PLACEHOLDER: WhatsApp number without spaces or dashes] -->
+<a href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20schedule%20a%20consultation" target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<!-- ── SCRIPTS ─────────────────────────────────────────────── -->
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // ── On-load animations ──────────────────────────────────
+  gsap.from("nav", { y: -80, opacity: 0, duration: 0.6, ease: "power2.out" });
+
+  gsap.from(".hero-image-wrap img", { opacity: 0, duration: 1.2, ease: "power2.out", delay: 0.2 });
+
+  gsap.to(".hero-ctas", { opacity: 1, y: 0, duration: 0.6, ease: "power2.out", delay: 1 });
+
+  // ── Section title reveals ───────────────────────────────
+  gsap.utils.toArray(".section-title").forEach(el => {
+    gsap.from(el, {
+      y: 50, opacity: 0, duration: 0.7,
+      scrollTrigger: { trigger: el, start: "top 85%", toggleActions: "play none none none" }
+    });
+  });
+
+  gsap.utils.toArray(".section-label").forEach(el => {
+    gsap.from(el, {
+      y: 20, opacity: 0, duration: 0.5,
+      scrollTrigger: { trigger: el, start: "top 88%", toggleActions: "play none none none" }
+    });
+  });
+
+  // ── Practice cards ──────────────────────────────────────
+  gsap.from(".practice-card", {
+    opacity: 0, duration: 0.5, stagger: 0.04,
+    scrollTrigger: { trigger: "#practice", start: "top 70%" }
+  });
+
+  // ── Team cards ──────────────────────────────────────────
+  gsap.from(".lawyer-card", {
+    y: 60, opacity: 0, duration: 0.6, stagger: 0.1,
+    scrollTrigger: { trigger: "#team", start: "top 75%" }
+  });
+
+  // ── Stat counters ───────────────────────────────────────
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target, 10);
+    const duration = 1800;
+    const start = performance.now();
+    const step = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target);
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = target;
+    };
+    requestAnimationFrame(step);
+  }
+
+  const statNumbers = document.querySelectorAll('.stat-number');
+  statNumbers.forEach(el => {
+    ScrollTrigger.create({
+      trigger: el,
+      start: "top 85%",
+      once: true,
+      onEnter: () => animateCounter(el)
+    });
+  });
+
+  // ── Contact reveal ──────────────────────────────────────
+  gsap.from(".contact-form-group", {
+    y: 40, opacity: 0, duration: 0.5, stagger: 0.08,
+    scrollTrigger: { trigger: "#contact", start: "top 70%" }
+  });
+
+  gsap.from(".contact-detail-item", {
+    y: 40, opacity: 0, duration: 0.5, stagger: 0.08,
+    scrollTrigger: { trigger: ".contact-details", start: "top 75%" }
+  });
+
+  // ── Mobile nav drawer ───────────────────────────────────
+  const hamburger = document.getElementById('hamburger');
+  const navDrawer = document.getElementById('navDrawer');
+  const drawerOverlay = document.getElementById('drawerOverlay');
+  const drawerClose = document.getElementById('drawerClose');
+
+  function openDrawer() {
+    navDrawer.classList.add('open');
+    drawerOverlay.classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function closeDrawer() {
+    navDrawer.classList.remove('open');
+    drawerOverlay.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  hamburger.addEventListener('click', openDrawer);
+  drawerClose.addEventListener('click', closeDrawer);
+  drawerOverlay.addEventListener('click', closeDrawer);
+
+  document.querySelectorAll('.drawer-link').forEach(link => {
+    link.addEventListener('click', closeDrawer);
+  });
+
+  // ── Active nav link on scroll ───────────────────────────
+  const sections = ['about', 'practice', 'team', 'contact'];
+  const navAs = document.querySelectorAll('.nav-links a');
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navAs.forEach(a => {
+          a.style.color = a.getAttribute('href') === '#' + entry.target.id ? 'var(--gold)' : '';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) io.observe(el);
+  });
+
+  // ── Preloader ───────────────────────────────────────────
+  window.addEventListener('load', () => {
+    setTimeout(() => {
+      document.getElementById('preloader').classList.add('hidden');
+    }, 1800);
+  });
+
+  // ── Dot + Ring cursor (section-aware color) ─────────────
+  const dot  = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx = -100, my = -100, dx = -100, dy = -100, rx = -100, ry = -100;
+
+  const DARK_SEL = 'nav, #hero, #contact, footer';
+  let darkRects = [];
+  function refreshDarkRects() {
+    darkRects = [...document.querySelectorAll(DARK_SEL)].map(el => el.getBoundingClientRect());
+  }
+  refreshDarkRects();
+  window.addEventListener('scroll', refreshDarkRects, { passive: true });
+  window.addEventListener('resize', refreshDarkRects);
+
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+
+  (function moveCursor() {
+    dx += (mx - dx) * 0.20; dy += (my - dy) * 0.20;
+    dot.style.left = dx + 'px'; dot.style.top = dy + 'px';
+    rx += (mx - rx) * 0.08; ry += (my - ry) * 0.08;
+    ring.style.left = rx + 'px'; ring.style.top = ry + 'px';
+    const onDark = darkRects.some(r => mx > r.left && mx < r.right && my > r.top && my < r.bottom);
+    dot.classList.toggle('on-dark', onDark);
+    ring.classList.toggle('on-dark', onDark);
+    requestAnimationFrame(moveCursor);
+  })();
+
+  document.querySelectorAll('a, button, .practice-card, .lawyer-card').forEach(el => {
+    el.addEventListener('mouseenter', () => { dot.classList.add('hovering'); ring.classList.add('hovering'); });
+    el.addEventListener('mouseleave', () => { dot.classList.remove('hovering'); ring.classList.remove('hovering'); });
+  });
+
+  // ── Back to top ─────────────────────────────────────────
+  const btt = document.getElementById('back-to-top');
+
+  // ── Cookie banner ───────────────────────────────────────
+  const cookieBanner = document.getElementById('cookie-banner');
+  if (!localStorage.getItem('svr-cookie')) {
+    setTimeout(() => cookieBanner.classList.add('show'), 2400);
+  }
+  document.getElementById('cookieAccept').addEventListener('click', () => {
+    localStorage.setItem('svr-cookie', 'accepted');
+    cookieBanner.classList.remove('show');
+  });
+  document.getElementById('cookieDecline').addEventListener('click', () => {
+    localStorage.setItem('svr-cookie', 'declined');
+    cookieBanner.classList.remove('show');
+  });
+
+  // ── Progress bar ────────────────────────────────────────
+  const progressBar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (scrollTop / docHeight * 100) + '%';
+    if (scrollTop > 400) btt.classList.add('visible');
+    else btt.classList.remove('visible');
+  }, { passive: true });
+
+  // ── Language toggle ─────────────────────────────────────
+  const translations = {
+    en: {
+      'nav-about': 'About', 'nav-practice': 'Practice Areas', 'nav-team': 'Team', 'nav-contact': 'Contact',
+      'nav-cta': 'Book a Consultation',
+      'about-label': 'The Firm', 'about-title': 'Who We Are',
+      'about-p1': 'SVR Law Chambers is a full-service law firm based in Hyderabad, committed to delivering principled, results-driven legal counsel across civil, corporate, and family matters. Our practice is built on a foundation of deep legal scholarship and meticulous client service.',
+      'about-p2': 'We believe that every client deserves clarity — not just in outcome, but in process. From initial consultation to final resolution, we keep our clients informed, prepared, and confident at every stage of their legal journey.',
+      'practice-label': 'Expertise', 'practice-title': 'Areas of Practice',
+      'team-label': 'The People', 'team-title': 'Our Lawyers',
+      'contact-label': 'Get in Touch', 'contact-title': 'Schedule a Consultation',
+    },
+    te: {
+      'nav-about': 'గురించి', 'nav-practice': 'సేవా రంగాలు', 'nav-team': 'బృందం', 'nav-contact': 'సంప్రదించండి',
+      'nav-cta': 'సంప్రదింపు బుక్ చేయండి',
+      'about-label': 'సంస్థ', 'about-title': 'మేము ఎవరు',
+      'about-p1': 'SVR లా చేంబర్స్ హైదరాబాద్‌లో స్థాపించబడిన పూర్తి సేవా న్యాయ సంస్థ. పౌర, కార్పొరేట్ మరియు కుటుంబ వ్యవహారాలలో సూత్రబద్ధమైన, ఫలితాలను సాధించే న్యాయ సేవలను అందించడానికి నిబద్ధమైనది.',
+      'about-p2': 'ప్రతి ఖాతాదారుడికి స్పష్టత అర్హమైనది — కేవలం ఫలితంలో మాత్రమే కాదు, ప్రక్రియలో కూడా. తొలి సంప్రదింపు నుండి చివరి పరిష్కారం వరకు మేము మీకు మార్గదర్శకంగా ఉంటాము.',
+      'practice-label': 'నైపుణ్యం', 'practice-title': 'సేవా రంగాలు',
+      'team-label': 'మా బృందం', 'team-title': 'మా న్యాయవాదులు',
+      'contact-label': 'సంప్రదించండి', 'contact-title': 'సంప్రదింపు నిర్ధారించుకోండి',
+    }
+  };
+
+  const transMap = [
+    ['nav-about',     '.nav-links a[href="#about"]'],
+    ['nav-practice',  '.nav-links a[href="#practice"]'],
+    ['nav-team',      '.nav-links a[href="#team"]'],
+    ['nav-contact',   '.nav-links a[href="#contact"]:not(.nav-cta)'],
+    ['nav-cta',       '.nav-cta'],
+    ['about-label',   '#about .section-label'],
+    ['about-title',   '#about .section-title'],
+    ['about-p1',      '#about .about-text p:first-child'],
+    ['about-p2',      '#about .about-text p:nth-child(2)'],
+    ['practice-label','#practice .section-label'],
+    ['practice-title','#practice .section-title'],
+    ['team-label',    '#team .section-label'],
+    ['team-title',    '#team .section-title'],
+    ['contact-label', '#contact .section-label'],
+    ['contact-title', '#contact .section-title'],
+  ];
+
+  document.querySelectorAll('.lang-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const lang = btn.dataset.lang;
+      document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const t = translations[lang];
+      transMap.forEach(([key, selector]) => {
+        const el = document.querySelector(selector);
+        if (el && t[key]) el.textContent = t[key];
+      });
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Insights — SVR Law Chambers</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0a1628;
+      --gold:   #a9b4c2;
+      --cream:  #f8f7f4;
+      --text:   #1a1a2e;
+      --white:  #ffffff;
+      --radius: 4px;
+      --font-display: 'Cormorant Garamond', serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text);
+      background: var(--cream);
+      overflow-x: hidden;
+    }
+
+    /* ── PROGRESS BAR ─────────────────────────────────── */
+    #progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      width: 0%;
+      background: var(--gold);
+      z-index: 2001;
+      transition: width 0.05s linear;
+    }
+
+    /* ── NAV ──────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 6vw;
+      height: 72px;
+      background: rgba(10, 22, 40, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(169,180,194,0.12);
+    }
+
+    .nav-logo {
+      font-family: var(--font-display);
+      color: var(--gold);
+      font-size: 1.4rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 36px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: var(--font-body);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 400;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active { color: var(--gold); }
+
+    .nav-cta {
+      padding: 9px 22px;
+      border: 1px solid var(--gold);
+      color: var(--white) !important;
+      font-weight: 500 !important;
+      transition: background 0.2s, color 0.2s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--gold) !important;
+      color: var(--navy) !important;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--white);
+    }
+
+    .nav-drawer {
+      position: fixed;
+      top: 0; right: -100%;
+      width: min(320px, 85vw);
+      height: 100vh;
+      background: var(--navy);
+      border-left: 1px solid rgba(169,180,194,0.2);
+      z-index: 2000;
+      display: flex;
+      flex-direction: column;
+      padding: 80px 40px 40px;
+      gap: 32px;
+      transition: right 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+
+    .nav-drawer.open { right: 0; }
+
+    .nav-drawer a {
+      font-family: var(--font-body);
+      color: var(--white);
+      text-decoration: none;
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding-bottom: 16px;
+      transition: color 0.2s;
+    }
+
+    .nav-drawer a:hover { color: var(--gold); }
+
+    .drawer-close {
+      position: absolute;
+      top: 24px; right: 24px;
+      background: none;
+      border: none;
+      color: var(--white);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.5);
+      z-index: 1999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s;
+    }
+
+    .drawer-overlay.open { opacity: 1; pointer-events: all; }
+
+    /* ── BLOG HERO ────────────────────────────────────── */
+    .blog-hero {
+      background: var(--navy);
+      padding: 160px 6vw 100px;
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .blog-hero::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(169,180,194,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .blog-hero-label {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .blog-hero-title {
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 7rem);
+      font-weight: 700;
+      color: var(--white);
+      line-height: 0.95;
+      margin-bottom: 24px;
+    }
+
+    .blog-hero-sub {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* ── FILTER TABS ──────────────────────────────────── */
+    .filter-bar {
+      background: var(--white);
+      border-bottom: 1px solid rgba(0,0,0,0.06);
+      padding: 0 6vw;
+      display: flex;
+      gap: 0;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar { display: none; }
+
+    .filter-tab {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #8888aa;
+      padding: 20px 24px;
+      border: none;
+      background: none;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+
+    .filter-tab:hover { color: var(--text); }
+
+    .filter-tab.active {
+      color: var(--navy);
+      border-bottom-color: var(--navy);
+    }
+
+    /* ── BLOG GRID ────────────────────────────────────── */
+    .blog-section {
+      padding: 80px 6vw 120px;
+      max-width: 1600px;
+      margin: 0 auto;
+    }
+
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    /* Featured post spans full width */
+    .blog-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+
+    .blog-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .blog-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 60px rgba(10,22,40,0.1);
+    }
+
+    .card-image {
+      width: 100%;
+      aspect-ratio: 16/9;
+      background: var(--navy);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .blog-card.featured .card-image {
+      aspect-ratio: unset;
+      height: 100%;
+      min-height: 380px;
+    }
+
+    .card-image-placeholder {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 4rem;
+      color: rgba(169,180,194,0.15);
+      letter-spacing: 0.05em;
+      background: linear-gradient(135deg, #0d1e35 0%, #0a1628 100%);
+    }
+
+    .card-category {
+      position: absolute;
+      top: 16px; left: 16px;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--navy);
+      background: var(--gold);
+      padding: 5px 10px;
+      border-radius: 2px;
+      font-weight: 600;
+    }
+
+    .card-body {
+      padding: 32px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .blog-card.featured .card-body {
+      padding: 48px;
+      justify-content: center;
+    }
+
+    .card-meta {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #aaaacc;
+      margin-bottom: 14px;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: var(--navy);
+      line-height: 1.2;
+      margin-bottom: 14px;
+    }
+
+    .blog-card.featured .card-title {
+      font-size: 2.4rem;
+    }
+
+    .card-excerpt {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: #6666aa;
+      line-height: 1.75;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .card-read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--navy);
+      text-decoration: none;
+      border-bottom: 1px solid var(--navy);
+      padding-bottom: 2px;
+      transition: color 0.2s, border-color 0.2s;
+      width: fit-content;
+    }
+
+    .card-read-more:hover {
+      color: var(--gold);
+      border-color: var(--gold);
+    }
+
+    .card-read-more svg {
+      transition: transform 0.2s;
+    }
+
+    .card-read-more:hover svg {
+      transform: translateX(4px);
+    }
+
+    /* ── NEWSLETTER ───────────────────────────────────── */
+    .newsletter {
+      background: var(--navy);
+      padding: 80px 6vw;
+      text-align: center;
+    }
+
+    .newsletter-label {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 16px;
+    }
+
+    .newsletter-title {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3.5rem);
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 12px;
+    }
+
+    .newsletter-sub {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 40px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 0;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+
+    .newsletter-form input {
+      flex: 1;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(169,180,194,0.25);
+      border-right: none;
+      color: var(--white);
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 14px 20px;
+      outline: none;
+      border-radius: var(--radius) 0 0 var(--radius);
+    }
+
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+
+    .newsletter-form input:focus { border-color: var(--gold); }
+
+    .newsletter-form button {
+      background: var(--gold);
+      color: var(--navy);
+      border: none;
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 14px 28px;
+      cursor: pointer;
+      border-radius: 0 var(--radius) var(--radius) 0;
+      transition: opacity 0.2s;
+    }
+
+    .newsletter-form button:hover { opacity: 0.85; }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding: 48px 6vw 32px;
+    }
+
+    .footer-bottom {
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    .footer-copy {
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.25);
+    }
+
+    .footer-back {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      text-decoration: none;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .footer-back:hover { color: var(--white); }
+
+    /* ── CURSOR ──────────────────────────────────────── */
+    * { cursor: none !important; }
+    .cursor-dot { position:fixed; width:6px; height:6px; background:#0a1628; border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:background 0.2s ease,width 0.15s ease,height 0.15s ease; will-change:left,top; }
+    .cursor-ring { position:fixed; width:30px; height:30px; border:1.5px solid #0a1628; background:transparent; border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:border-color 0.2s ease,width 0.25s ease,height 0.25s ease; will-change:left,top; }
+    .cursor-dot.on-dark { background:#ffffff; }
+    .cursor-ring.on-dark { border-color:#ffffff; }
+    .cursor-dot.hovering { width:8px; height:8px; }
+    .cursor-ring.hovering { width:46px; height:46px; }
+
+    /* ── WHATSAPP FAB ─────────────────────────────────── */
+    .whatsapp-fab {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 900;
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: #25D366;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      animation: fabPulse 2s ease infinite;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+    }
+
+    @keyframes fabPulse {
+      0%, 100% { box-shadow: 0 4px 20px rgba(37,211,102,0.4); }
+      50% { box-shadow: 0 4px 36px rgba(37,211,102,0.65); }
+    }
+
+    /* ── RESPONSIVE ───────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .blog-grid { grid-template-columns: repeat(2, 1fr); }
+      .blog-card.featured { grid-template-columns: 1fr; }
+      .blog-card.featured .card-image { min-height: 260px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+    }
+
+    @media (max-width: 640px) {
+      .blog-grid { grid-template-columns: 1fr; }
+      .blog-card.featured { grid-column: 1; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="progress-bar"></div>
+<div class="cursor-dot" id="cursor-dot"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+
+<!-- ── NAV ──────────────────────────────────────────────── -->
+<nav>
+  <a href="index.html" class="nav-logo">SVR Law Chambers</a>
+  <ul class="nav-links">
+    <li><a href="index.html#about">About</a></li>
+    <li><a href="index.html#practice">Practice Areas</a></li>
+    <li><a href="index.html#team">Team</a></li>
+    <li><a href="blog.html" class="active">Insights</a></li>
+    <li><a href="faq.html">FAQ</a></li>
+    <li><a href="index.html#contact">Contact</a></li>
+    <li><a href="index.html#contact" class="nav-cta">Book a Consultation</a></li>
+  </ul>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div class="drawer-overlay" id="drawerOverlay"></div>
+<div class="nav-drawer" id="navDrawer">
+  <button class="drawer-close" id="drawerClose">&#215;</button>
+  <a href="index.html#about">About</a>
+  <a href="index.html#practice">Practice Areas</a>
+  <a href="index.html#team">Team</a>
+  <a href="blog.html">Insights</a>
+  <a href="index.html#contact">Contact</a>
+  <a href="index.html#contact" style="color:var(--gold)">Book a Consultation</a>
+</div>
+
+<!-- ── BLOG HERO ─────────────────────────────────────────── -->
+<section class="blog-hero">
+  <p class="blog-hero-label">SVR Law Chambers</p>
+  <h1 class="blog-hero-title">Legal Insights</h1>
+  <p class="blog-hero-sub">Perspectives on law, policy, and practice from the advocates of SVR Law Chambers.</p>
+</section>
+
+<!-- ── FILTER TABS ────────────────────────────────────────── -->
+<div class="filter-bar">
+  <button class="filter-tab active" data-filter="all">All</button>
+  <button class="filter-tab" data-filter="corporate">Corporate &amp; Commercial</button>
+  <button class="filter-tab" data-filter="property">Property &amp; Revenue</button>
+  <button class="filter-tab" data-filter="family">Family Law</button>
+  <button class="filter-tab" data-filter="criminal">Criminal Law</button>
+  <button class="filter-tab" data-filter="cyber">Cyber &amp; Consumer</button>
+</div>
+
+<!-- ── BLOG GRID ──────────────────────────────────────────── -->
+<div class="blog-section">
+  <div class="blog-grid" id="blogGrid">
+
+    <!-- Featured post -->
+    <!-- [PLACEHOLDER: Replace with actual blog post content] -->
+    <article class="blog-card featured" data-category="corporate">
+      <div class="card-image">
+        <div class="card-image-placeholder">SVR</div>
+        <span class="card-category">Corporate Law</span>
+      </div>
+      <div class="card-body">
+        <p class="card-meta"><!-- [PLACEHOLDER: Date] --> &nbsp;·&nbsp; 8 min read</p>
+        <h2 class="card-title">Understanding the Companies Act 2013: Key Compliance Requirements for Hyderabad Businesses</h2>
+        <p class="card-excerpt">With increasing regulatory scrutiny from the Ministry of Corporate Affairs, businesses in Telangana must stay ahead of their compliance obligations. We break down the essential requirements every director should know.</p>
+        <a href="#" class="card-read-more">
+          Read Article
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- [PLACEHOLDER: Replace with actual blog post content] -->
+    <article class="blog-card" data-category="property">
+      <div class="card-image">
+        <div class="card-image-placeholder">SVR</div>
+        <span class="card-category">Property Law</span>
+      </div>
+      <div class="card-body">
+        <p class="card-meta"><!-- [PLACEHOLDER: Date] --> &nbsp;·&nbsp; 5 min read</p>
+        <h2 class="card-title">RERA Telangana: What Property Buyers Must Know Before Signing</h2>
+        <p class="card-excerpt">The Real Estate Regulatory Authority has transformed buyer protections in Hyderabad. Here is what you must verify before any property transaction.</p>
+        <a href="#" class="card-read-more">
+          Read Article
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- [PLACEHOLDER: Replace with actual blog post content] -->
+    <article class="blog-card" data-category="family">
+      <div class="card-image">
+        <div class="card-image-placeholder">SVR</div>
+        <span class="card-category">Family Law</span>
+      </div>
+      <div class="card-body">
+        <p class="card-meta"><!-- [PLACEHOLDER: Date] --> &nbsp;·&nbsp; 6 min read</p>
+        <h2 class="card-title">Mediation vs. Litigation in Matrimonial Disputes: A Practical Guide</h2>
+        <p class="card-excerpt">Choosing between court proceedings and mediation can define the emotional and financial outcome of a family dispute. We walk through the trade-offs.</p>
+        <a href="#" class="card-read-more">
+          Read Article
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- [PLACEHOLDER: Replace with actual blog post content] -->
+    <article class="blog-card" data-category="criminal">
+      <div class="card-image">
+        <div class="card-image-placeholder">SVR</div>
+        <span class="card-category">Criminal Law</span>
+      </div>
+      <div class="card-body">
+        <p class="card-meta"><!-- [PLACEHOLDER: Date] --> &nbsp;·&nbsp; 4 min read</p>
+        <h2 class="card-title">Your Rights During Police Questioning: A Plain-Language Guide</h2>
+        <p class="card-excerpt">Many individuals are unaware of their constitutional protections under Articles 20 and 22. This guide explains what you can and cannot be compelled to do.</p>
+        <a href="#" class="card-read-more">
+          Read Article
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- [PLACEHOLDER: Replace with actual blog post content] -->
+    <article class="blog-card" data-category="cyber">
+      <div class="card-image">
+        <div class="card-image-placeholder">SVR</div>
+        <span class="card-category">Cyber Law</span>
+      </div>
+      <div class="card-body">
+        <p class="card-meta"><!-- [PLACEHOLDER: Date] --> &nbsp;·&nbsp; 7 min read</p>
+        <h2 class="card-title">The IT Amendment Act and Online Fraud: Reporting and Recourse in India</h2>
+        <p class="card-excerpt">With cybercrime cases surging across Telangana, understanding how to report incidents and what remedies exist under the IT Act is more critical than ever.</p>
+        <a href="#" class="card-read-more">
+          Read Article
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- [PLACEHOLDER: Replace with actual blog post content] -->
+    <article class="blog-card" data-category="corporate">
+      <div class="card-image">
+        <div class="card-image-placeholder">SVR</div>
+        <span class="card-category">Employment Law</span>
+      </div>
+      <div class="card-body">
+        <p class="card-meta"><!-- [PLACEHOLDER: Date] --> &nbsp;·&nbsp; 5 min read</p>
+        <h2 class="card-title">Non-Compete Clauses in Indian Employment Contracts: Are They Enforceable?</h2>
+        <p class="card-excerpt">Courts across India have consistently held non-compete clauses post-employment as void under Section 27 of the Indian Contract Act. Here is what employers and employees should understand.</p>
+        <a href="#" class="card-read-more">
+          Read Article
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>
+
+    <!-- [PLACEHOLDER: Replace with actual blog post content] -->
+    <article class="blog-card" data-category="property">
+      <div class="card-image">
+        <div class="card-image-placeholder">SVR</div>
+        <span class="card-category">Revenue Law</span>
+      </div>
+      <div class="card-body">
+        <p class="card-meta"><!-- [PLACEHOLDER: Date] --> &nbsp;·&nbsp; 6 min read</p>
+        <h2 class="card-title">Mutation of Property in Telangana: Step-by-Step Process and Common Pitfalls</h2>
+        <p class="card-excerpt">Mutation is a critical but often misunderstood step after any property purchase. Delays can complicate future transactions and legal standing. We explain the correct process.</p>
+        <a href="#" class="card-read-more">
+          Read Article
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+      </div>
+    </article>
+
+  </div>
+</div>
+
+<!-- ── NEWSLETTER ─────────────────────────────────────────── -->
+<section class="newsletter">
+  <p class="newsletter-label">Stay Informed</p>
+  <h2 class="newsletter-title">Legal Updates, Delivered</h2>
+  <p class="newsletter-sub">Get monthly insights on law and policy changes that affect you.</p>
+  <form class="newsletter-form" onsubmit="return false;">
+    <input type="email" placeholder="Your email address" required>
+    <button type="submit">Subscribe</button>
+  </form>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────── -->
+<footer>
+  <div class="footer-bottom">
+    <div class="footer-logo">SVR Law Chambers</div>
+    <span class="footer-copy">&copy; 2025 SVR Law Chambers. All rights reserved.</span>
+    <a href="index.html" class="footer-back">← Back to Main Site</a>
+  </div>
+</footer>
+
+<!-- ── WHATSAPP FAB ───────────────────────────────────────── -->
+<a href="https://wa.me/91XXXXXXXXXX?text=Hi%2C%20I%27d%20like%20to%20schedule%20a%20consultation" target="_blank" rel="noopener" class="whatsapp-fab" aria-label="Chat on WhatsApp">
+  <svg width="28" height="28" viewBox="0 0 24 24" fill="#ffffff" xmlns="http://www.w3.org/2000/svg">
+    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+  </svg>
+</a>
+
+<script>
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Progress bar
+  const progressBar = document.getElementById('progress-bar');
+  window.addEventListener('scroll', () => {
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (scrollTop / docHeight * 100) + '%';
+  }, { passive: true });
+
+  // Nav entrance
+  gsap.from('nav', { y: -80, opacity: 0, duration: 0.6, ease: 'power2.out' });
+
+  // Hero text
+  gsap.from('.blog-hero-label', { y: 20, opacity: 0, duration: 0.5, delay: 0.2 });
+  gsap.from('.blog-hero-title', { y: 40, opacity: 0, duration: 0.7, delay: 0.35, ease: 'power3.out' });
+  gsap.from('.blog-hero-sub',   { y: 20, opacity: 0, duration: 0.5, delay: 0.6 });
+
+  // Cards stagger
+  gsap.from('.blog-card', {
+    y: 40, opacity: 0, duration: 0.6, stagger: 0.08,
+    scrollTrigger: { trigger: '#blogGrid', start: 'top 80%' }
+  });
+
+  // Filter tabs
+  document.querySelectorAll('.filter-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      const filter = tab.dataset.filter;
+      document.querySelectorAll('.blog-card').forEach(card => {
+        const match = filter === 'all' || card.dataset.category === filter;
+        card.style.display = match ? '' : 'none';
+      });
+    });
+  });
+
+  // Dot + Ring cursor (section-aware color)
+  const dot = document.getElementById('cursor-dot');
+  const ring = document.getElementById('cursor-ring');
+  let mx = -100, my = -100, dx = -100, dy = -100, rx = -100, ry = -100;
+  const DARK_SEL = 'nav, .blog-hero, .newsletter-section, footer';
+  let darkRects = [];
+  function refreshDarkRects() { darkRects = [...document.querySelectorAll(DARK_SEL)].map(el => el.getBoundingClientRect()); }
+  refreshDarkRects();
+  window.addEventListener('scroll', refreshDarkRects, { passive: true });
+  window.addEventListener('resize', refreshDarkRects);
+  document.addEventListener('mousemove', e => { mx = e.clientX; my = e.clientY; });
+  (function moveCursor() {
+    dx += (mx-dx)*0.20; dy += (my-dy)*0.20;
+    dot.style.left = dx+'px'; dot.style.top = dy+'px';
+    rx += (mx-rx)*0.08; ry += (my-ry)*0.08;
+    ring.style.left = rx+'px'; ring.style.top = ry+'px';
+    const onDark = darkRects.some(r => mx > r.left && mx < r.right && my > r.top && my < r.bottom);
+    dot.classList.toggle('on-dark', onDark);
+    ring.classList.toggle('on-dark', onDark);
+    requestAnimationFrame(moveCursor);
+  })();
+  document.querySelectorAll('a, button, .blog-card, .filter-tab').forEach(el => {
+    el.addEventListener('mouseenter', () => { dot.classList.add('hovering'); ring.classList.add('hovering'); });
+    el.addEventListener('mouseleave', () => { dot.classList.remove('hovering'); ring.classList.remove('hovering'); });
+  });
+
+  // Mobile nav drawer
+  const hamburger = document.getElementById('hamburger');
+  const navDrawer = document.getElementById('navDrawer');
+  const drawerOverlay = document.getElementById('drawerOverlay');
+  const drawerClose = document.getElementById('drawerClose');
+  hamburger.addEventListener('click', () => { navDrawer.classList.add('open'); drawerOverlay.classList.add('open'); document.body.style.overflow = 'hidden'; });
+  const closeDrawer = () => { navDrawer.classList.remove('open'); drawerOverlay.classList.remove('open'); document.body.style.overflow = ''; };
+  drawerClose.addEventListener('click', closeDrawer);
+  drawerOverlay.addEventListener('click', closeDrawer);
+</script>
+
+</body>
+</html>
